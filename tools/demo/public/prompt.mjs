@@ -23,6 +23,8 @@ export class Prompt {
     #history = [];
     #historyIndex = 0;
     #busy = true;
+    // What is typed while a task runs, for the next command line
+    #typedAhead = [];
 
     /** @param code returns the castor.php to run */
     constructor(terminal, castor, code) {
@@ -62,7 +64,10 @@ export class Prompt {
     #read(data) {
         if (this.#busy) {
             if (data.includes('\x03')) {
+                this.#typedAhead = [];
                 this.#castor.interrupt();
+            } else {
+                this.#typedAhead.push(data);
             }
 
             return;
@@ -70,7 +75,7 @@ export class Prompt {
 
         switch (data) {
             case '\r': this.#submit(); return;
-            case '\t': this.#complete(); return;
+            case '\t': this.#complete().then(() => this.#readTypedAhead()); return;
             case '\x7f': this.#edit(Math.max(0, this.#cursor - 1), this.#cursor, ''); return;
             case '\x1b[3~': this.#edit(this.#cursor, this.#cursor + 1, ''); return;
             case '\x15': this.#edit(0, this.#cursor, ''); return;
@@ -107,6 +112,13 @@ export class Prompt {
         }
 
         await this.open();
+        this.#readTypedAhead();
+    }
+
+    #readTypedAhead() {
+        while (!this.#busy && this.#typedAhead.length > 0) {
+            this.#read(this.#typedAhead.shift());
+        }
     }
 
     async #run([command, ...args]) {
