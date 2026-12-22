@@ -120,4 +120,13 @@ function embed(): void
     }
 
     run(['composer', 'install', '--no-dev', '--no-scripts', '--classmap-authoritative'], context: context()->withWorkingDirectory($castor));
+
+    // The page downloads all of it: only the PHP files, and the other ones that
+    // Castor reads. bin/castor is PHP, Symfony looks for composer.json and
+    // installed.json to find the root of the project, and its vendors
+    fs()->remove(
+        finder()->files()->in($castor)->ignoreDotFiles(false)
+            ->notName(['*.php', 'completion.*', '*.flf'])
+            ->notPath(['{^bin/castor$}', '{^composer\.json$}', '{^vendor/composer/installed\.json$}'])
+    );
 }

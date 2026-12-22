@@ -86,6 +86,13 @@ test('it completes the tasks, and their options', async () => {
     assert.ok((await castor.complete(sample, ['castor', 'hello', '--'])).includes('--shout'));
 });
 
+test('it finds the files of Castor that are not PHP', async () => {
+    const { exitCode, stdout } = await run(sample, 'completion', 'bash');
+
+    assert.equal(exitCode, 0);
+    assert.match(stdout, /_sf_castor/);
+});
+
 test('it splits a command line as a shell does', () => {
     assert.deepEqual(splitWords(`castor hello "Ada  L" it\\'s 'a b'`), ['castor', 'hello', 'Ada  L', "it's", 'a b']);
     assert.deepEqual(splitWords('castor  '), ['castor', '']);
