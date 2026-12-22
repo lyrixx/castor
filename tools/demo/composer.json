@@ -1,0 +1,16 @@
+{
+    "name": "jolicode/castor-demo",
+    "description": "Tooling for building the online demo of Castor",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "lyrixx/php-wasm-builder": "^1.0.1"
+    },
+    "config": {
+        "bump-after-update": true,
+        "platform": {
+            "php": "8.4.1"
+        },
+        "sort-packages": true
+    }
+}

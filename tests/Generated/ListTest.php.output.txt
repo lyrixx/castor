@@ -30,6 +30,9 @@ assertion:throw-an-exception                             Throws a Problem except
 cache:complex                                            Cache with usage of CacheItemInterface
 cache:simple                                             Cache a simple call
 castor:composer                                          Interact with built-in Composer for castor
+castor:demo:build                                        Build the online demo: Castor in PHP compiled to WebAssembly, and its page
+castor:demo:check                                        Check that Castor works in what is built, from node
+castor:demo:serve                                        Serve the online demo on 127.0.0.1
 castor:doc:build                                         Build documentation
 castor:doc:build-assets                                  Fetch external assets and build command help files
 castor:doc:docker-build                                  Build docs docker image

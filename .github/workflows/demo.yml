@@ -1,0 +1,74 @@
+name: Online demo
+
+# The demo is only published from the fork: the GitHub Pages of jolicode/castor
+# serve the documentation, that this workflow would replace.
+
+on:
+  push:
+    branches:
+      - feat/online-demo
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and check the online demo
+    if: github.repository == 'lyrixx/castor'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/install
+        with:
+          php-version: 8.5
+          need_phar: 'false'
+
+      - name: Setup node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      # The cache of the layers needs the docker-container driver of buildx, and
+      # the runtime token of GitHub Actions, that only actions get
+      - name: Setup buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Expose the GitHub Actions runtime
+        uses: crazy-max/ghaction-github-runtime@878d8b7a6623bf7103d29f99dc61bf060c1253a5 # v4.1.0
+
+      - name: Build the demo
+        run: bin/castor castor:demo:build --set '*.cache-from=type=gha' --set '*.cache-to=type=gha,mode=max,ignore-error=true'
+
+      - name: Check the demo
+        run: bin/castor castor:demo:check
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: ./tools/demo/public
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    # Do not cancel a deployment in progress, only the runs queued behind it
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

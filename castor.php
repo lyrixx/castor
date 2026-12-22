@@ -18,6 +18,7 @@ foreach (finder()->files()->in(__DIR__ . '/examples')->name('*.php')->notPath('s
 }
 import(__DIR__ . '/tools/docker/castor.php');
 import(__DIR__ . '/tools/markdown/castor.php');
+import(__DIR__ . '/tools/demo/castor.php');
 import(__DIR__ . '/tools/doc/castor.php');
 import(__DIR__ . '/tools/php-cs-fixer/castor.php');
 import(__DIR__ . '/tools/phpstan/castor.php');

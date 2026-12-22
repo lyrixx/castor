@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Try Castor online</title>
+    <meta name="description" content="Write a castor.php, and run its tasks in your browser, without installing anything.">
+    <link rel="stylesheet" href="build/xterm.css">
+    <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+    <header>
+        <a href="https://castor.jolicode.com/"><img src="build/logo.svg" alt="" height="36">Castor</a>
+        <p>Change <code>castor.php</code>, and run its tasks. It all runs in your browser: the processes that <code>run()</code> starts are simulated.</p>
+    </header>
+    <main>
+        <section>
+            <h1><label for="editor">castor.php</label></h1>
+            <textarea id="editor" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" disabled></textarea>
+        </section>
+        <section>
+            <h2>Terminal</h2>
+            <div id="terminal"></div>
+            <div id="examples" aria-label="Commands to try">
+                <button disabled>castor</button>
+                <button disabled>castor hello Ada --shout</button>
+                <button disabled>castor hello --help</button>
+                <button disabled>castor start</button>
+                <button disabled>castor qa:all</button>
+                <button disabled>castor deploy --context=production</button>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="demo.mjs"></script>
+</body>
+</html>
